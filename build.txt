@@ -1,0 +1,8 @@
+Run this in your terminal/PowerShell to install Pillow:
+pip install pillow
+
+Then re-run:
+python create_icon.py
+
+Run this command to build the .exe:
+pyinstaller --noconsole --onefile --icon=app_icon.ico --name="NeowCleaner" neow_cleaner.py
