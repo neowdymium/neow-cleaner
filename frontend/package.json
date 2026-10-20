@@ -1,0 +1,24 @@
+{
+  "name": "neow-cleaner-frontend",
+  "version": "4.1.0.1",
+  "private": true,
+  "description": "Neow Cleaner frontend — TypeScript + Tailwind CSS (Material You 2)",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js && npm run copy:assets",
+    "build:css": "tailwindcss -i ./src/style.css -o ./dist/style.css --minify",
+    "build:js": "esbuild ./src/main.ts --bundle --outfile=./dist/app.js --minify --define:process.env.NODE_ENV='\"production\"'",
+    "copy:assets": "node -e \"const fs=require('fs'); fs.copyFileSync('./index.html','dist/index.html'); fs.copyFileSync('../icon/app_icon.png','dist/icon.png'); fs.mkdirSync('dist/icons',{recursive:true}); const m={'dashboard':'dashboard','system cleaner':'system-cleaner','network cleaner':'network-cleaner','system optimizer':'system-optimizer','settings':'settings'}; for(const f of fs.readdirSync('../icon')){ const m2=/^(.+?) (black|white)\\.png$/i.exec(f); if(m2&&m[m2[1].toLowerCase()]){ fs.copyFileSync('../icon/'+f,'dist/icons/'+m[m2[1].toLowerCase()]+'-'+m2[2].toLowerCase()+'.png'); } }\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "watch:css": "tailwindcss -i ./src/style.css -o ./dist/style.css --watch",
+    "dev": "npm run build"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "autoprefixer": "^10.4.2",
+    "esbuild": "^0.25.0",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.9.3"
+  }
+}

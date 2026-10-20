@@ -1,0 +1,36 @@
+{
+  "$schema": "https://tauri.app/json/tauri.json",
+  "productName": "Neow Cleaner",
+  "version": "4.1.0",
+  "identifier": "com.neowdymium.neowcleaner",
+
+  "app": {
+    "windows": [
+      {
+        "title": "Neow Cleaner",
+        "width": 1280,
+        "height": 850,
+        "resizable": true,
+        "minWidth": 1000,
+        "minHeight": 700,
+        "transparent": false,
+        "decorations": true,
+        "maximizable": true,
+        "minimizable": true,
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": false,
+        "browserExtensionsEnabled": false,
+        "devtools": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+
+  "build": {
+    "frontendDist": "../frontend/dist",
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev"
+  }
+}

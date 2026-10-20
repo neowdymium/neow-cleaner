@@ -1,22 +1,46 @@
-# Neow Cleaner
+# 🐈‍⬛ Neow Cleaner v4.1
 
-**Neow Cleaner** is a modern, high-performance, single-file Windows utility designed to clean temporary files, flush system and shader caches, optimize memory, and keep your PC running at peak performance.
+**Neow Cleaner** is a modern, high-performance, single-file Windows system utility built with Tauri (Rust + TypeScript/HTML/CSS) that provides system cleaning, optimization, network cleanup, and hardware insight tools.
 
-Built with a native **Material You / Fluent Design** aesthetic (featuring Mica & Acrylic visual effects), it blends seamlessly into Windows 11 while providing real-time hardware auto-detection and drive storage analytics.
+Built with a native **Material You / Fluent Design** aesthetic (featuring Milky White & AMOLED Black themes), it blends seamlessly into Windows 11 while providing real-time hardware auto-detection and drive storage analytics.
 
 ---
 
 ## 🌟 Key Features
 
-* **Shader Cache Cleaning:** Target and clear DirectX 9, 10, 11, and 12 caches (NVIDIA, AMD, and Intel).
-* **System & Application Cleanup:** Safely purge `%TEMP%`, `C:\Windows\Temp`, Prefetch, Recycle Bin, and Chromium/Electron application caches (Discord, Chrome, Edge, Teams, etc.).
-* **Windows Update Optimization:** Remove leftover Windows Update download files (`SoftwareDistribution\Download`).
-* **RAM Optimization:** Flush standby list memory and working sets using safe native Windows APIs.
-* **Smart Hardware Auto-Detection:** Automatically detects CPU (Intel/AMD) and GPU (NVIDIA/AMD/Intel, including iGPU setups) and configures optimal cleaning targets.
-* **Real-time Drive & RAM Analytics:** Donut charts displaying drive utilization and dynamic RAM metrics.
-* **Safe Silent Operations:** Skipped system-locked files automatically without throwing crashes or unhandled error popups.
-* **UAC Elevation Control:** Built-in Administrator status detection with quick one-click UAC elevation.
-* **Collapsible Log Console:** Live process tracking and skipped file output panel for transparency.
+### System Cleaner
+
+- Scan and clean temporary files, cache, logs, and leftover files from common locations.
+- Safely purge `%TEMP%`, `C:\Windows\Temp`, Prefetch, Recycle Bin, and Chromium/Electron application caches (Discord, Chrome, Edge, Teams, etc.).
+- Targets and clears DirectX 9, 10, 11, and 12 caches (NVIDIA, AMD, and Intel). Removes leftover Windows Update download files (`SoftwareDistribution\Download`).
+- Module-based cleaning with selectable categories
+- Skips system-locked files automatically without throwing crashes or unhandled error popups.
+- Safe deletion with size estimation before removal
+
+### System Optimizer
+
+- System tweaks and performance optimizations
+- Registry and system setting adjustments with safety checks
+- Flush standby list memory and working sets using safe native Windows APIs.
+
+### Network Cleaner
+
+- Clear DNS cache, flush network connections, reset Winsock/IP as needed
+- Network-related cleanup operations
+
+### Hardware Info
+
+- View CPU, GPU, memory, storage, and system hardware details
+- Automatically detects CPU (Intel/AMD) and GPU (NVIDIA/AMD/Intel, including iGPU setups) and configures optimal cleaning targets.
+- Real-time hardware monitoring information
+- Donut charts displaying drive utilization and dynamic RAM metrics.
+
+### Additional Capabilities
+
+- Native Windows integration via Rust backend
+- Fast, lightweight Tauri-based UI
+- Modular architecture for extensible cleaning/optimization tasks
+- The application is now updatable via Settings page.
 
 ---
 
@@ -24,7 +48,11 @@ Built with a native **Material You / Fluent Design** aesthetic (featuring Mica &
 
 Neow Cleaner is completely open, safe, and free from malicious behavior. However, because standalone binary utilities built without an expensive code-signing certificate can sometimes trigger false positives on Windows Defender, we provide full transparency:
 
-* 🔍 **VirusTotal Scan:** [View Official VirusTotal Report](https://www.virustotal.com/gui/file/c0030e0bf19b81970d5d54fad70b0aa9e5fd2c89776b49e4aa45708da5d4f172/detection)
+**VirusTotal Scan:** [View Official VirusTotal Report]
+
+**Installer: (1/69 Detections) https://www.virustotal.com/gui/file/ba9b2c640ea5ee0492e12577f722d40e2d2f86d5df0b61531221f0f889af12b9**
+
+**App: (1/71 Detections) https://www.virustotal.com/gui/file/022796dfd729320254d753581d3c692699031cfecfefa658cf8ad7ccd69c46ab**
 
 ---
 
@@ -42,16 +70,69 @@ Follow these simple steps to add Neow Cleaner to your exclusions so it runs smoo
 4. Under *Virus & threat protection settings*, click **Manage settings**.
 5. Scroll down to the **Exclusions** section and click **Add or remove exclusions**.
 6. Click **+ Add an exclusion** and select **File**.
-7. Browse to and select `NeowCleaner.exe`.
+7. Browse to and select `Neow Cleaner.exe`.
 
 ---
 
 ### Method 2: Quick PowerShell Command (Administrator)
 
-If you prefer using the terminal, you can add `NeowCleaner.exe` to the Defender exclusion list in seconds:
+If you prefer using the terminal, you can add `Neow Cleaner.exe` to the Defender exclusion list in seconds:
 
 1. Press `Win + X` and open **Terminal (Admin)** or **PowerShell (Admin)**.
-2. Run the following command (replace `C:\Path\To\NeowCleaner.exe` with your actual file path):
+2. Run the following command (replace `C:\Path\To\Neow Cleaner.exe` with your actual file path):
 
 ```powershell
 Add-MpPreference -ExclusionPath "C:\Path\To\NeowCleaner.exe"
+```
+
+---
+
+## 🔨 Building from Source
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- [Rust](https://rustup.rs/) (v1.82+ as specified in Cargo.toml)
+- [Tauri CLI](https://v2.tauri.app/)
+- [Python](https://www.python.org/downloads/) (v3.13+ recommended)
+- Windows with WebView2 runtime (usually preinstalled on modern Windows)
+
+### Build Steps
+
+1. **Install frontend dependencies**
+
+```bash
+cd frontend
+npm install
+```
+
+2. **Build frontend assets**
+
+```bash
+cd frontend
+npm run build
+```
+
+3. **Build the Tauri application**
+
+```bash
+cd src-tauri
+cargo tauri build
+```
+
+The built application will be output to src-tauri/target/release/bundle/ depending on the target platform and bundle format.
+
+### Development
+
+For development with hot reload:
+
+```bash
+cd src-tauri
+cargo tauri dev
+```
+
+This will start both the frontend dev server and the Tauri app in development mode.
+
+## License
+
+See [LICENSE](LICENSE) if present, or check the repository for licensing information.

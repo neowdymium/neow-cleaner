@@ -1,0 +1,49 @@
+// neow-cleaner.rc — Windows version-string + icon resource for Neow Cleaner.exe
+// Compiled into the PE by src-tauri/build.rs when a resource compiler is
+// available (windres -O coff, or MSVC rc.exe). Provides FileVersion,
+// ProductVersion, CompanyName, etc. shown in file properties / version info,
+// plus the application icon used for the executable, taskbar and window frame.
+
+#include <winver.h>
+
+// Application icon — first RT_ICON resource in the file, so Windows uses it
+// as the default icon for the executable, taskbar button and window title bar.
+app_icon ICON "..\\icon\\app_icon.ico"
+
+// Side-by-side manifest: requests Common Controls v6.0 (comctl32) so that
+// TaskDialogIndirect and other modern controls resolve, plus per-monitor DPI
+// awareness. RT_MANIFEST = 24, resource ID must be 1 for an app manifest.
+1 24 "neow-cleaner.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 4,1,0,1
+ PRODUCTVERSION 4,1,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L          // VOS__WINDOWS32 | VOS_NT
+ FILETYPE 0x1L            // VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"   // English (US) / Windows multilingual
+        BEGIN
+            VALUE "CompanyName", "Neowdymium"
+            VALUE "FileDescription", "Neow Cleaner System Utility"
+            VALUE "FileVersion", "4.1.0.1"
+            VALUE "InternalName", "NeowCleaner"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Neowdymium"
+            VALUE "OriginalFilename", "Neow Cleaner.exe"
+            VALUE "ProductName", "Neow Cleaner"
+            VALUE "ProductVersion", "4.1.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END

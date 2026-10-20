@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+src-tauri/target/
+build/
+out/
+
+# Release artifacts
+*.zip
+*.msi
+*.exe
+*.nupkg
+*.sha256
+
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

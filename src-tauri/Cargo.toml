@@ -1,0 +1,51 @@
+[package]
+name = "neow-cleaner"
+version = "4.1.0"
+description = "Neow Cleaner System Utility"
+edition = "2021"
+rust-version = "1.82"
+
+# ---------------------------------------------------------------------------
+# Block: Binary name
+#
+# Cargo does not accept a space in a target name, so the compiled artefact is
+# called `neow-cleaner.exe` and the packaging step renames it to the shipped
+# name `Neow Cleaner.exe`. See scripts/build-portable.ps1.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Block: Runtime dependencies (Rust backend / Tauri core)
+# ---------------------------------------------------------------------------
+# tauri            — WebView2-based web-view framework; hosts the TS/Tailwind UI.
+# serde/serde_json — JSON serialisation for Tauri command arguments/returns.
+# ureq             — HTTP client used by the manual update check.
+# Hardware detection uses Windows WMI/CIM via PowerShell (no extra crate).
+[dependencies]
+tauri = { version = "2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2.5"
+ring = "0.17"
+ureq = "2"
+windows-sys = { version = "0.61.2", default-features = false, features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Performance", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+# ---------------------------------------------------------------------------
+# Block: Build dependencies
+# ---------------------------------------------------------------------------
+# tauri-build — Tauri code generator (invoke handler, context, etc.).
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+# ---------------------------------------------------------------------------
+# Block: Release profile — optimised portable binary
+#
+# `lto` + a single codegen unit + symbol stripping keep the shipped
+# executable small: the portable release is a single file with the whole
+# web interface embedded in it.
+# ---------------------------------------------------------------------------
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

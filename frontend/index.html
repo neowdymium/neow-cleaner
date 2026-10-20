@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neow Cleaner — System Utility</title>
+  <meta name="description" content="Neow Cleaner System Utility by Neowdymium" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    /* Block: Loading screen — shown before the app bundle loads.
+       Theme-aware (White/Black) based on saved preference in localStorage. */
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; font-family: "JetBrains Mono", ui-sans-serif, system-ui, sans-serif;
+      transition: opacity 0.3s ease;
+    }
+    #loading-screen .ls-icon { width: 96px; height: 96px; border-radius: 24px; object-fit: contain; }
+    #loading-screen .ls-title { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
+    #loading-screen .ls-sub { font-size: 12px; opacity: 0.6; }
+    #loading-screen .ls-spinner {
+      width: 32px; height: 32px; border: 3px solid transparent; border-top-color: currentColor;
+      border-radius: 50%; animation: ls-spin 0.8s linear infinite; margin-top: 8px;
+    }
+    @keyframes ls-spin { to { transform: rotate(360deg); } }
+    /* Default = Deep AMOLED Dark */
+    #loading-screen { background: #000000; color: #eaeaea; }
+    /* Pure White */
+    html[data-theme="light"] #loading-screen { background: #ffffff; color: #1c1c1e; }
+    /* True Black */
+    html[data-theme="black"] #loading-screen { background: #000000; color: #eaeaea; }
+  </style>
+  <script>
+    // Block: Apply saved theme before paint to avoid flash.
+    (function () {
+      try {
+        var t = localStorage.getItem("neow-theme");
+        if (t !== "light" && t !== "dark" && t !== "black") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t === "black" ? "black" : (t === "light" ? "light" : "dark"));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Block: Loading screen (hidden once app mounts) -->
+  <div id="loading-screen">
+    <img class="ls-icon" src="./icon.png" alt="Neow Cleaner" />
+    <div class="ls-title">Neow Cleaner</div>
+    <div class="ls-sub">Loading…</div>
+    <div class="ls-spinner"></div>
+  </div>
+
+  <div id="app"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

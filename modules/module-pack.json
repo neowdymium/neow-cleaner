@@ -1,0 +1,29 @@
+{
+  "name": "Neow Cleaner Extended Pack",
+  "version": "1.0.0",
+  "cleaners": [
+    {
+      "id": "module_crash_dumps",
+      "label": "Crash Dumps & Error Reports",
+      "paths": [
+        "%LOCALAPPDATA%\\CrashDumps",
+        "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive",
+        "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue"
+      ]
+    },
+    {
+      "id": "module_delivery_optimization",
+      "label": "Delivery Optimization Cache",
+      "paths": [
+        "C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache"
+      ]
+    },
+    {
+      "id": "module_windows_old",
+      "label": "Windows.old (Previous Installation)",
+      "paths": [
+        "C:\\Windows.old"
+      ]
+    }
+  ]
+}
