@@ -94,7 +94,6 @@ Add-MpPreference -ExclusionPath "C:\Path\To\NeowCleaner.exe"
 - [Node.js](https://nodejs.org/) (v18+ recommended)
 - [Rust](https://rustup.rs/) (v1.82+ as specified in Cargo.toml)
 - [Tauri CLI](https://v2.tauri.app/)
-- [Python](https://www.python.org/downloads/) (v3.13+ recommended)
 - Windows with WebView2 runtime (usually preinstalled on modern Windows)
 
 ### Build Steps
